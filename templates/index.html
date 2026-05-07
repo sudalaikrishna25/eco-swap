@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Eco-Swap Navigator 🌿</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --forest:#1a3a2a; --fern:#2d5a3d; --leaf:#4a8c5c;
+  --mint:#7ec8a0; --sage:#b5d5c0; --cream:#f5f0e8;
+  --bark:#7a5c3a; --coral:#e07b54; --white:#fdfcfa;
+  --shadow:rgba(26,58,42,0.12);
+}
+* { box-sizing:border-box; margin:0; padding:0; }
+
+/* ── PAGE SHELL ── */
+html, body {html, body {
+  height:100%;
+  overflow-x:hidden;
+  overflow-y:auto;
+  font-family:'DM Sans',sans-serif;
+  background:var(--cream);
+  color:var(--forest);
+} }
+
+.page {
+  display:flex; flex-direction:column;
+  height:100vh;
+}
+
+/* HEADER */
+.topbar {
+  flex-shrink:0;
+  height:66px;
+  background:var(--forest);
+  display:flex; align-items:center; justify-content:space-between;
+  padding:0 28px;
+  box-shadow:0 2px 12px var(--shadow);
+  z-index:10;
+}
+.logo { display:flex; align-items:center; gap:12px; }
+.logo-icon { width:40px;height:40px;border-radius:10px;background:linear-gradient(135deg,var(--mint),var(--leaf));display:grid;place-items:center;font-size:20px; }
+.logo h1 { font-family:'Playfair Display',serif;font-size:19px;color:var(--cream); }
+.logo p  { font-size:10.5px;color:var(--sage);letter-spacing:.06em;text-transform:uppercase; }
+.pills { display:flex;gap:10px; }
+.pill { background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:50px;padding:5px 13px;font-size:11.5px;color:var(--sage); }
+.pill b { color:var(--mint); }
+
+/* BODY ROW = sidebar + content */
+.body-row {
+  flex:1;
+  display:flex;
+  min-height:0; /* CRITICAL for child scroll */
+}
+
+/* SIDEBAR */
+.sidebar {
+  width:256px;
+  flex-shrink:0;
+  background:var(--white);
+  border-right:1px solid rgba(74,140,92,.12);
+  overflow-y:auto;
+  padding:18px 14px;
+  display:flex; flex-direction:column; gap:22px;
+}
+.sec-label { font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--leaf);margin-bottom:9px; }
+.qgrid { display:grid;grid-template-columns:1fr 1fr;gap:7px; }
+.qcard {
+  background:var(--cream);border:1.5px solid transparent;border-radius:11px;
+  padding:10px 7px;text-align:center;cursor:pointer;font-size:11.5px;color:var(--fern);font-weight:500;transition:all .2s;
+}
+.qcard:hover { border-color:var(--mint);background:rgba(126,200,160,.1);transform:translateY(-2px); }
+.qcard .qi { font-size:19px;display:block;margin-bottom:4px; }
+.tip-box { background:linear-gradient(135deg,var(--forest),var(--fern));border-radius:13px;padding:15px;color:var(--sage);font-size:12.5px;line-height:1.6; }
+.tip-box b { color:var(--mint); }
+.hist-list { display:flex;flex-direction:column;gap:3px; }
+.hist-item { padding:7px 9px;border-radius:8px;font-size:12px;color:var(--fern);cursor:pointer;transition:background .15s;display:flex;align-items:center;gap:6px; }
+.hist-item:hover { background:var(--cream); }
+.hist-item::before { content:'↩';color:var(--mint);font-size:12px; }
+
+/* CONTENT COLUMN */
+.content-col {
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  min-width:0;
+  min-height:0; /* CRITICAL */
+}
+
+/* SCROLLABLE CHAT */
+
+.chat {
+  flex:1;
+  overflow-y:auto;
+  overflow-x:hidden;
+  padding:24px 32px 16px;
+  display:flex;
+  flex-direction:column;
+  gap:18px;
+  min-height:0;
+  scroll-behavior:smooth;
+}
+
+.chat::-webkit-scrollbar { width:6px; }
+.chat::-webkit-scrollbar-thumb { background:rgba(74,140,92,.22);border-radius:6px; }
+
+/* WELCOME */
+.welcome { margin:auto;text-align:center;max-width:480px;animation:fadeUp .5s ease; }
+.welcome-icon { font-size:58px;display:block;margin-bottom:12px;animation:sway 4s ease-in-out infinite; }
+@keyframes sway { 0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)} }
+.welcome h2 { font-family:'Playfair Display',serif;font-size:28px;color:var(--forest);margin-bottom:8px; }
+.welcome h2 em { color:var(--leaf);font-style:italic; }
+.welcome p { color:var(--bark);font-size:13.5px;line-height:1.7; }
+.chips { display:flex;flex-wrap:wrap;justify-content:center;gap:7px;margin-top:18px; }
+.chip { background:var(--white);border:1.5px solid rgba(74,140,92,.2);border-radius:50px;padding:7px 15px;font-size:12.5px;color:var(--fern);cursor:pointer;transition:all .2s; }
+.chip:hover { background:var(--forest);color:var(--mint);border-color:var(--forest); }
+
+/* MESSAGES */
+.msg { display:flex;gap:10px;animation:fadeUp .3s ease; }
+.msg.user { flex-direction:row-reverse; }
+.av { width:33px;height:33px;border-radius:50%;display:grid;place-items:center;font-size:15px;flex-shrink:0; }
+.av.bot { background:var(--forest); } .av.user { background:var(--leaf); }
+.bub { max-width:74%;background:var(--white);border-radius:15px 15px 15px 4px;padding:11px 15px;font-size:13.5px;line-height:1.6;box-shadow:0 2px 8px var(--shadow);color:var(--forest); }
+.msg.user .bub { background:var(--forest);color:var(--cream);border-radius:15px 15px 4px 15px; }
+
+/* TYPING */
+.typing-wrap { display:flex;gap:10px;align-items:center; }
+.dots { display:flex;gap:5px;background:var(--white);border-radius:15px;padding:13px 15px;box-shadow:0 2px 8px var(--shadow); }
+.dots span { width:7px;height:7px;border-radius:50%;background:var(--mint);animation:bob 1.2s infinite; }
+.dots span:nth-child(2){animation-delay:.2s}.dots span:nth-child(3){animation-delay:.4s}
+@keyframes bob{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-7px)}}
+
+/* ═══════════════════════════════════
+   RESULT CARD
+═══════════════════════════════════ */
+.result-card {
+  word-wrap:break-word;
+  max-width:100%;
+  background:var(--white);
+  border-radius:18px;
+  border:1px solid rgba(74,140,92,.13);
+  box-shadow:0 4px 20px var(--shadow);
+  animation:fadeUp .4s ease;
+  overflow:visible;
+}
+
+.rc-top {
+  background:linear-gradient(135deg,var(--forest),var(--fern));
+  padding:18px 22px;
+  display:flex;justify-content:space-between;align-items:flex-start;gap:14px;
+}
+.rc-top-left h3 { font-family:'Playfair Display',serif;color:var(--cream);font-size:19px;margin-bottom:5px; }
+.rc-top-left p  { color:var(--sage);font-size:12.5px;line-height:1.5;max-width:400px; }
+.rc-badge { background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.2);border-radius:11px;padding:9px 15px;text-align:center;flex-shrink:0; }
+.rc-badge .big { font-size:24px;font-weight:700;color:var(--coral);display:block; }
+.rc-badge small { color:var(--sage);font-size:10px; }
+
+.alts-label {
+  padding:13px 22px 6px;
+  font-size:10.5px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--leaf);
+  border-bottom:1px solid rgba(74,140,92,.09);
+}
+
+/* Single alternative block */
+.alt {
+  overflow-wrap:break-word;
+  padding:16px 22px;
+  border-bottom:1px solid rgba(74,140,92,.07);
+}
+.alt:last-of-type { border-bottom:none; }
+
+.alt-head { display:flex;justify-content:space-between;align-items:center;margin-bottom:10px; }
+.alt-name { font-size:15px;font-weight:600;color:var(--forest);display:flex;align-items:center;gap:8px; }
+.alt-num { width:22px;height:22px;border-radius:50%;background:var(--leaf);color:#fff;font-size:11px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0; }
+.alt-score { background:var(--forest);color:var(--mint);border-radius:50px;padding:3px 11px;font-size:12px;font-weight:600; }
+
+.why-box {
+  background:rgba(126,200,160,.11);
+  border-left:3px solid var(--mint);
+  border-radius:0 8px 8px 0;
+  padding:10px 13px;
+  margin-bottom:11px;
+}
+.why-box .why-label { font-size:10px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--leaf);margin-bottom:3px; }
+.why-box p { font-size:13px;color:var(--fern);line-height:1.6; }
+
+.score-row { display:flex;align-items:center;gap:9px;margin-bottom:10px; }
+.score-row span { font-size:11px;color:var(--bark);white-space:nowrap; }
+.sbar { flex:1;height:6px;background:rgba(0,0,0,.07);border-radius:50px;overflow:hidden; }
+.sfill { height:100%;border-radius:50px;transition:width 1s ease; }
+.score-row .sval { font-size:11.5px;font-weight:600;color:var(--forest);min-width:28px;text-align:right; }
+
+.tags { display:flex;gap:7px;flex-wrap:wrap; }
+.tag { background:var(--cream);border:1px solid rgba(74,140,92,.15);border-radius:50px;padding:4px 11px;font-size:11.5px;color:var(--bark); }
+
+.rc-fact {
+  background:rgba(74,140,92,.05);border-top:1px solid rgba(74,140,92,.1);
+  padding:13px 22px;display:flex;gap:9px;align-items:flex-start;
+  font-size:12.5px;color:var(--fern);line-height:1.5;
+}
+.rc-fact-icon { font-size:17px;flex-shrink:0; }
+.rc-msg { padding:12px 22px 16px;font-family:'Playfair Display',serif;font-style:italic;font-size:13.5px;color:var(--leaf);text-align:center; }
+
+/* INPUT BAR */
+.input-bar {
+  flex-shrink:0;
+  border-top:1px solid rgba(74,140,92,.12);
+  background:var(--white);
+  padding:12px 22px 14px;
+  display:flex;gap:10px;align-items:center;
+}
+.iw { flex:1;background:var(--cream);border:2px solid rgba(74,140,92,.2);border-radius:50px;display:flex;align-items:center;padding:9px 17px;gap:8px;transition:border-color .2s,box-shadow .2s; }
+.iw:focus-within { border-color:var(--leaf);box-shadow:0 0 0 3px rgba(74,140,92,.1); }
+.iw input { flex:1;background:none;border:none;outline:none;font-family:'DM Sans',sans-serif;font-size:14px;color:var(--forest); }
+.iw input::placeholder { color:var(--bark);opacity:.6; }
+.sbtn { width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--leaf),var(--fern));border:none;cursor:pointer;display:grid;place-items:center;font-size:19px;box-shadow:0 3px 10px rgba(74,140,92,.3);transition:all .2s;flex-shrink:0; }
+.sbtn:hover { transform:scale(1.09); }
+.sbtn:disabled { opacity:.5;cursor:not-allowed;transform:none; }
+
+.err { background:rgba(224,123,84,.1);border:1px solid rgba(224,123,84,.28);border-radius:11px;padding:11px 15px;font-size:13px;color:var(--coral); }
+
+@keyframes fadeUp { from{opacity:0;transform:translateY(13px)}to{opacity:1;transform:translateY(0)} }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HEADER -->
+  <div class="topbar">
+    <div class="logo">
+      <div class="logo-icon">🌿</div>
+      <div>
+        <h1>Eco-Swap Navigator</h1>
+        <p>Sustainable alternatives · smarter choices</p>
+      </div>
+    </div>
+    <div class="pills">
+      <div class="pill">🌍 Bottles/min: <b>1M+</b></div>
+      <div class="pill">🌲 Trees/swap: <b>17</b></div>
+      <div class="pill">♻️ CO₂ cut: <b>34%</b></div>
+    </div>
+  </div>
+
+  <!-- BODY -->
+  <div class="body-row">
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+      <div>
+        <div class="sec-label">Quick Swaps</div>
+        <div class="qgrid" id="qgrid"></div>
+      </div>
+      <div class="tip-box">
+        🌱 The average home uses <b>62 synthetic chemicals</b> daily. Just 3 green swaps cuts that by 40%.
+      </div>
+      <div id="histSec" style="display:none">
+        <div class="sec-label">Recent Searches</div>
+        <div class="hist-list" id="histList"></div>
+      </div>
+    </div>
+
+    <!-- CONTENT -->
+    <div class="content-col">
+
+      <!-- SCROLLABLE CHAT -->
+      <div class="chat" id="chat">
+        <div class="welcome" id="welcome">
+          <span class="welcome-icon">🌿</span>
+          <h2>Find your <em>greener</em> swap</h2>
+          <p>Type any household product and I'll show you the best eco-friendly alternatives with real impact data.</p>
+          <div class="chips">
+            <div class="chip" onclick="chip(this)">Plastic wrap</div>
+            <div class="chip" onclick="chip(this)">Disposable razors</div>
+            <div class="chip" onclick="chip(this)">Dryer sheets</div>
+            <div class="chip" onclick="chip(this)">Bottled water</div>
+            <div class="chip" onclick="chip(this)">Styrofoam cups</div>
+            <div class="chip" onclick="chip(this)">Plastic bags</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- INPUT -->
+      <div class="input-bar">
+        <div class="iw">
+          <span>🔍</span>
+          <input id="inp" type="text"
+            placeholder="e.g. plastic bags, paper towels, shampoo bottles…"
+            onkeydown="if(event.key==='Enter')send()"/>
+        </div>
+        <button class="sbtn" id="sbtn" onclick="send()">🌿</button>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+// Quick cards
+const QUICK=[
+  {i:"🧴",l:"Plastic Shampoo"},{i:"🧻",l:"Paper Towels"},
+  {i:"☕",l:"Coffee Pods"},{i:"🛍️",l:"Plastic Bags"},
+  {i:"🍳",l:"Teflon Pan"},{i:"🧼",l:"Liquid Soap"},
+  {i:"🥤",l:"Plastic Bottles"},{i:"🧹",l:"Synthetic Sponge"},
+];
+const qg=document.getElementById("qgrid");
+QUICK.forEach(q=>{
+  const d=document.createElement("div"); d.className="qcard";
+  d.innerHTML=`<span class="qi">${q.i}</span>${q.l}`;
+  d.onclick=()=>{ document.getElementById("inp").value=q.l; send(); };
+  qg.appendChild(d);
+});
+
+// History
+let hist=[];
+function addHist(p){
+  if(hist.includes(p))return;
+  hist.unshift(p); if(hist.length>6)hist.pop();
+  document.getElementById("histSec").style.display="block";
+  document.getElementById("histList").innerHTML=hist.map(h=>`<div class="hist-item" onclick="chip({textContent:'${h}'})">${h}</div>`).join("");
+}
+function chip(el){ document.getElementById("inp").value=el.textContent; send(); }
+
+function scoreColor(s){ return s>=8?"#4a8c5c":s>=5?"#e8c547":"#e07b54"; }
+
+// Build full result card
+function buildCard(d){
+  const alts=(d.swaps||[]).map((s,i)=>`
+    <div class="alt">
+      <div class="alt-head">
+        <div class="alt-name"><span class="alt-num">${i+1}</span>${s.name}</div>
+        <span class="alt-score">🌱 ${s.eco_score}/10</span>
+      </div>
+      <div class="why-box">
+        <div class="why-label">Why it's better for the planet</div>
+        <p>${s.why}</p>
+      </div>
+      <div class="score-row">
+        <span>Eco score</span>
+        <div class="sbar"><div class="sfill" style="width:${(s.eco_score/10)*100}%;background:${scoreColor(s.eco_score)}"></div></div>
+        <span class="sval">${s.eco_score}/10</span>
+      </div>
+      <div class="tags">
+        <span class="tag">💰 ${s.cost}</span>
+        <span class="tag">📍 ${s.availability}</span>
+        <span class="tag">💡 ${s.tip}</span>
+      </div>
+    </div>`).join("");
+
+  return `<div class="result-card">
+    <div class="rc-top">
+      <div class="rc-top-left">
+        <h3>🚫 ${d.product}</h3>
+        <p>⚠️ ${d.problem}</p>
+      </div>
+      <div class="rc-badge">
+        <span class="big">${d.eco_score_original}/10</span>
+        <small>Eco score</small>
+      </div>
+    </div>
+    <div class="alts-label">✅ 3 Eco-Friendly Alternatives</div>
+    ${alts}
+    <div class="rc-fact"><span class="rc-fact-icon">💡</span><div><strong>Fun Fact:</strong> ${d.fun_fact}</div></div>
+    <div class="rc-msg">"${d.message}"</div>
+  </div>`;
+}
+
+const chat=document.getElementById("chat");
+const inp=document.getElementById("inp");
+const sbtn=document.getElementById("sbtn");
+
+function addMsg(html,role){
+  const d=document.createElement("div"); d.className=`msg ${role}`;
+  d.innerHTML=`<div class="av ${role}">${role==="bot"?"🌿":"👤"}</div><div class="bub">${html}</div>`;
+  chat.appendChild(d); chat.scrollTop=chat.scrollHeight;
+}
+function showTyping(){
+  const d=document.createElement("div"); d.className="typing-wrap"; d.id="typing";
+  d.innerHTML=`<div class="av bot">🌿</div><div class="dots"><span></span><span></span><span></span></div>`;
+  chat.appendChild(d); chat.scrollTop=chat.scrollHeight;
+}
+function hideTyping(){ const t=document.getElementById("typing"); if(t)t.remove(); }
+
+async function send(){
+  const product=inp.value.trim(); if(!product)return;
+  const w=document.getElementById("welcome"); if(w)w.remove();
+  addMsg(product,"user");
+  inp.value=""; sbtn.disabled=true;
+  showTyping(); addHist(product);
+  try{
+    const res=await fetch("/api/swap",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({product})});
+    const data=await res.json();
+    hideTyping();
+    if(data.error){ addMsg(`<div class="err">⚠️ ${data.error}</div>`,"bot"); }
+    else if(data.product==="off-topic"){ addMsg(`🌿 ${data.message}`,"bot"); }
+    else{
+      const wrap=document.createElement("div");
+      wrap.innerHTML=buildCard(data);
+      chat.appendChild(wrap.firstElementChild);
+      chat.scrollTop=chat.scrollHeight;
+    }
+  }catch(e){
+    hideTyping();
+    addMsg(`<div class="err">⚠️ Could not reach server. Is Flask running?</div>`,"bot");
+  }finally{ sbtn.disabled=false; inp.focus(); }
+}
+</script>
+</body>
+</html>
