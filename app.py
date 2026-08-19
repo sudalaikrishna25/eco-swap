@@ -37,7 +37,7 @@ Swap JSON structure:
       "cost": "<cheaper / similar / slightly more expensive>",
       "availability": "<widely available / online only / specialty stores>",
       "eco_score": <number 1-10>,
-      "tip": "<one practical usage tip>"
+      "tip": "<one practical usage tip and some tips on how to use it efficiently>"
     },
     {
       "name": "<eco alternative name 2>",
@@ -45,7 +45,7 @@ Swap JSON structure:
       "cost": "<cheaper / similar / slightly more expensive>",
       "availability": "<widely available / online only / specialty stores>",
       "eco_score": <number 1-10>,
-      "tip": "<one practical usage tip>"
+      "tip": "<one practical usage tip and a fun fact about the product>"
     },
     {
       "name": "<eco alternative name 3>",
